@@ -12,6 +12,7 @@ except Exception as ex:  # pragma: no cover, pylint: disable=broad-except
 
 from ...model import RpmPushItem
 from .staged_base import StagedBaseMixin, handles_type
+from ..rpm import get_rpm_header, get_signing_key
 
 LOG = logging.getLogger("pushsource")
 
@@ -27,8 +28,8 @@ class StagedRpmMixin(StagedBaseMixin):
             LOG.warning("Unexpected non-RPM %s (ignored)", entry.path)
             return None
 
-        header = rpmlib.get_rpm_header(entry.path)
-        key_id = rpmlib.get_keys_from_header(header)
+        header = get_rpm_header(rpmlib, entry.path)
+        key_id = get_signing_key(rpmlib, header)
 
         return RpmPushItem(
             name=entry.name,

@@ -43,6 +43,7 @@ from ..helpers import (
 )
 from .modulemd import Module
 from .koji_containers import ContainerArchiveHelper, MIME_TYPE_MANIFEST_LIST
+from .rpm import get_rpm_header, get_signing_key
 
 LOG = logging.getLogger("pushsource")
 CACHE_LOCK = threading.RLock()
@@ -341,8 +342,8 @@ class KojiSource(Source):
                 rpm_path = candidate
                 # we may only get key alias as input, let's extract actual key ID from RPM header in all cases
                 # as we don't know if the provided data are alias or actual key ID
-                header = rpmlib.get_rpm_header(candidate)
-                rpm_signing_key = rpmlib.get_keys_from_header(header)
+                header = get_rpm_header(rpmlib, candidate)
+                rpm_signing_key = get_signing_key(rpmlib, header)
                 break
 
         if self._signing_key:

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - n/a
 
+## [2.56.0] - 2026-12-01
+
+### Added
+
+- Support RPM 6 signatures with `rpmdyn`.
+
 ## [2.55.0] - 2026-11-04
 
 ### Added
@@ -625,7 +631,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial stable release of project
 
-[Unreleased]: https://github.com/release-engineering/pushsource/compare/v2.55.0...HEAD
+[Unreleased]: https://github.com/release-engineering/pushsource/compare/v2.56.0...HEAD
+[2.56.0]: https://github.com/release-engineering/pushsource/compare/v2.55.0...v2.56.0
 [2.55.0]: https://github.com/release-engineering/pushsource/compare/v2.54.0...v2.55.0
 [2.54.0]: https://github.com/release-engineering/pushsource/compare/v2.53.0...v2.54.0
 [2.53.0]: https://github.com/release-engineering/pushsource/compare/v2.52.2...v2.53.0

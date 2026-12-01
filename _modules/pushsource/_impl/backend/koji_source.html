@@ -76,6 +76,7 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.modulemd</span><span class="w"> </span><span class="kn">import</span> <span class="n">Module</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.koji_containers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContainerArchiveHelper</span><span class="p">,</span> <span class="n">MIME_TYPE_MANIFEST_LIST</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.rpm</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_rpm_header</span><span class="p">,</span> <span class="n">get_signing_key</span>
 
 <span class="n">LOG</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"pushsource"</span><span class="p">)</span>
 <span class="n">CACHE_LOCK</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">RLock</span><span class="p">()</span>
@@ -379,8 +380,8 @@
                 <span class="n">rpm_path</span> <span class="o">=</span> <span class="n">candidate</span>
                 <span class="c1"># we may only get key alias as input, let's extract actual key ID from RPM header in all cases</span>
                 <span class="c1"># as we don't know if the provided data are alias or actual key ID</span>
-                <span class="n">header</span> <span class="o">=</span> <span class="n">rpmlib</span><span class="o">.</span><span class="n">get_rpm_header</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
-                <span class="n">rpm_signing_key</span> <span class="o">=</span> <span class="n">rpmlib</span><span class="o">.</span><span class="n">get_keys_from_header</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+                <span class="n">header</span> <span class="o">=</span> <span class="n">get_rpm_header</span><span class="p">(</span><span class="n">rpmlib</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+                <span class="n">rpm_signing_key</span> <span class="o">=</span> <span class="n">get_signing_key</span><span class="p">(</span><span class="n">rpmlib</span><span class="p">,</span> <span class="n">header</span><span class="p">)</span>
                 <span class="k">break</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signing_key</span><span class="p">:</span>

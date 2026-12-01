@@ -1,5 +1,6 @@
 PyYAML
 attrs
+exceptiongroup
 frozenlist2
 jinja2
 kobo
@@ -19,5 +20,7 @@ pyhamcrest
 sphinx
 alabaster
 pidiff
+setuptools
+tomli
 bandit
 pytest-mock

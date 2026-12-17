@@ -3,7 +3,7 @@ cryptography
 frozendict; python_version >= '3.6'
 frozenlist2
 kobo
-koji>=1.18
+koji[gssapi]>=1.18
 more-executors>=2.7.0
 pubtools-pulplib>=2.44.0
 pushcollector
@@ -12,4 +12,5 @@ python-dateutil
 pytz; python_version < '3.9'
 PyYAML
 requests
+requests-gssapi
 importlib-metadata; python_version < '3.10'
